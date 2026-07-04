@@ -1,0 +1,16 @@
+# PYSTACK LARAGON PRO PORTABLE
+
+Este paquete contiene la arquitectura completa para ejecutar un Stack Web tipo Laragon de forma local y 100% portable.
+
+## Instrucciones para completar la portabilidad:
+Para que funcione de forma autónoma sin instalar nada en el sistema operativo, descarga y coloca los binarios en sus respectivas carpetas:
+
+1. Nginx: Descarga Nginx para Windows (.zip), extrae su contenido y colócalo dentro de `/bin/nginx/` de modo que `nginx.exe` esté ahí dentro. (Respeta la carpeta conf/nginx.conf que ya te configuré).
+2. PHP: Descarga PHP para Windows (*Non Thread Safe* o *Thread Safe* .zip) y mételo en `/bin/php/`. Asegúrate de que incluya `php-cgi.exe`.
+3. Node.js: Descarga el ejecutable `node.exe` de la sección de binarios de Windows y guárdalo en `/bin/node/`.
+4. MariaDB: Descarga MariaDB en formato ZIP portable para Windows, extrae el contenido de la carpeta de binarios dentro de `/bin/mariadb/`. El ejecutable principal debe quedar en `/bin/mariadb/bin/mysqld.exe`.
+
+## Ejecución:
+- Ejecuta `main.py` directamente.
+- Si quieres compilar un ejecutable final independiente en un solo clic, usa PyInstaller:
+  pyinstaller --noconfirm --onedir --windowed --add-data "ruta_a_tu_python/site-packages/customtkinter;customtkinter/" main.py

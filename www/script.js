@@ -1,0 +1,1 @@
+document.getElementById('js-status').innerText = '✓ El archivo JavaScript dinámico se cargó correctamente a través de Nginx.';
